@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Polina — Homework: Present Simple (don't &amp; Do you...?) &amp; Weekend</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --wine: #5C1E2E;
+    --wine-dark: #431320;
+    --wine-soft: #F7ECEF;
+    --gold: #B8873A;
+    --gold-soft: #FBF4E6;
+    --bg: #F3E8E2;
+    --card: #FDF9F6;
+    --ink: #2A1D21;
+    --muted: #644E54;
+    --border: #E5D5CE;
+    --green: #3D6B52;
+    --green-soft: #E9F3ED;
+    --red: #9B2E22;
+    --red-soft: #FBECEB;
+    --shadow: 0 10px 28px rgba(92, 30, 46, 0.08);
+    --radius: 18px;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    padding-bottom: 60px;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(253, 249, 246, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+  }
+  .topbar-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-badge {
+    background: var(--wine);
+    color: #fff;
+    font-family: 'Lora', serif;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+  }
+  .brand-title {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--wine);
+  }
+  .score-pill {
+    background: var(--gold-soft);
+    border: 1px solid #E8D2A6;
+    color: var(--wine);
+    font-weight: 800;
+    font-size: 13px;
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+
+  main {
+    max-width: 860px;
+    margin: 24px auto 0;
+    padding: 0 18px;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, var(--wine) 0%, #7A2B40 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 26px 28px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    color: #FBF4E6;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    font-family: 'Lora', serif;
+    margin: 0 0 8px;
+    font-size: 26px;
+    color: #fff;
+  }
+  .hero p {
+    margin: 0;
+    color: #F7ECEF;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 26px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  @media (max-width: 640px) {
+    .card, .hero { padding: 20px 16px; }
+  }
+
+  .ex-label {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  h2 {
+    font-family: 'Lora', serif;
+    color: var(--wine);
+    font-size: 21px;
+    margin: 0 0 6px;
+  }
+  .lead {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 16px;
+  }
+
+  .q-block {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .q-title {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--wine);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .opt-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .opt-btn {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    color: var(--ink);
+    border-radius: 11px;
+    padding: 8px 14px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .opt-btn:hover { border-color: var(--wine); background: var(--wine-soft); }
+  .opt-btn.selected {
+    background: var(--wine);
+    border-color: var(--wine);
+    color: #fff;
+  }
+  .opt-btn.correct {
+    background: var(--green-soft);
+    border-color: var(--green);
+    color: var(--green);
+  }
+  .opt-btn.wrong {
+    background: var(--red-soft);
+    border-color: var(--red);
+    color: var(--red);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: var(--wine);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.18s;
+  }
+  .btn:hover { background: var(--wine-dark); }
+  .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .btn-gold { background: var(--gold); }
+  .btn-gold:hover { background: #9E702B; }
+  .btn-outline {
+    background: transparent;
+    color: var(--wine);
+    border: 1.5px solid var(--wine);
+  }
+  .btn-outline:hover { background: var(--wine-soft); }
+  .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 9px; }
+
+  .feedback {
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    min-height: 18px;
+  }
+  .feedback.ok { color: var(--green); }
+  .feedback.err { color: var(--red); }
+
+  .word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: var(--gold-soft);
+    border: 1px solid #E8D2A6;
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+  }
+  .bank-pill {
+    background: #fff;
+    border: 1px solid var(--gold);
+    color: var(--wine);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 4px 11px;
+    border-radius: 999px;
+  }
+  .blank-line {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .blank-input {
+    width: 118px;
+    padding: 5px 9px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--wine);
+    text-align: center;
+    margin: 0 4px;
+  }
+  .blank-input:focus { outline: none; border-color: var(--wine); }
+  .blank-input.ok { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+  .blank-input.err { border-color: var(--red); background: var(--red-soft); color: var(--red); }
+
+  .builder-zone {
+    min-height: 44px;
+    background: var(--bg);
+    border: 1.5px dashed var(--gold);
+    border-radius: 11px;
+    padding: 8px 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 10px;
+  }
+  .word-chip {
+    background: #fff;
+    border: 1.5px solid var(--wine);
+    color: var(--wine);
+    border-radius: 9px;
+    padding: 6px 12px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .word-chip.used { opacity: 0.35; pointer-events: none; }
+
+  .field {
+    margin-bottom: 14px;
+  }
+  .field label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--wine);
+    margin-bottom: 6px;
+  }
+  .field input, .field textarea {
+    width: 100%;
+    padding: 10px 13px;
+    border: 1.5px solid var(--border);
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 14px;
+    background: #fff;
+    color: var(--ink);
+  }
+  .field input:focus, .field textarea:focus {
+    outline: none;
+    border-color: var(--wine);
+  }
+
+  .submit-box {
+    text-align: center;
+    padding-top: 8px;
+  }
+  .status-box {
+    display: none;
+    margin-top: 16px;
+    border-radius: 14px;
+    padding: 16px 18px;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .status-box.ok {
+    display: block;
+    background: var(--green-soft);
+    border: 1.5px solid var(--green);
+    color: var(--green);
+  }
+  .status-box.fallback {
+    display: block;
+    background: var(--gold-soft);
+    border: 1.5px solid var(--gold);
+    color: var(--ink);
+  }
+  .fallback-pre {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    font-family: monospace;
+    font-size: 12px;
+    white-space: pre-wrap;
+    margin-top: 10px;
+    max-height: 220px;
+    overflow-y: auto;
+  }
+  #confettiCanvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+  }
+</style>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-badge">Polina · Homework</span>
+      <span class="brand-title">Present Simple: don't &amp; Do you...?</span>
+    </div>
+    <div class="score-pill">⭐ Score: <span id="scoreVal">0</span> / <span id="maxScoreVal">23</span></div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <span class="hero-tag">Home Practice · 15–20 min</span>
+    <h1>Weekend Plans &amp; Present Simple (− / ?)</h1>
+    <p>Complete all 6 exercises below. Tap <strong>Submit Homework</strong> at the bottom when you finish — your answers will be sent to your teacher automatically.</p>
+  </section>
+
+  <!-- EX 1: VOCABULARY -->
+  <section class="card">
+    <div class="ex-label">Exercise 1 · Vocabulary (5 points)</div>
+    <h2>Match the Word</h2>
+    <p class="lead">Choose the correct English word for each meaning.</p>
+    <div id="ex1Container"></div>
+  </section>
+
+  <!-- EX 2: PRONUNCIATION -->
+  <section class="card">
+    <div class="ex-label">Exercise 2 · Pronunciation (4 points)</div>
+    <h2>Long <em>/iː/</em> or Short <em>/ʊ/</em>?</h2>
+    <p class="lead">Tap 🔊 to listen. Choose whether the word has a <strong>Long /iː/ (ea / ee)</strong> sound or a <strong>Short /ʊ/ (oo)</strong> sound.</p>
+    <div id="ex2Container"></div>
+  </section>
+
+  <!-- EX 3: GRAMMAR MC -->
+  <section class="card">
+    <div class="ex-label">Exercise 3 · Grammar (6 points)</div>
+    <h2>Negatives (<em>don't</em>), Questions (<em>Do...?</em>) &amp; Short Answers</h2>
+    <p class="lead">Choose the correct option to complete each sentence or dialogue.</p>
+    <div id="ex3Container"></div>
+  </section>
+
+  <!-- EX 4: FILL IN THE BLANKS -->
+  <section class="card">
+    <div class="ex-label">Exercise 4 · Fill in the Blanks (5 points)</div>
+    <h2>Mia and Alex's Weekend</h2>
+    <p class="lead">Type one word from the word bank into each gap. Then tap <strong>Check Exercise 4</strong>.</p>
+    <div class="word-bank">
+      <span class="bank-pill">don't</span>
+      <span class="bank-pill">do</span>
+      <span class="bank-pill">cook</span>
+      <span class="bank-pill">walk</span>
+      <span class="bank-pill">watch</span>
+    </div>
+    <div id="ex4Container"></div>
+    <div style="margin-top:12px;">
+      <button class="btn btn-sm btn-gold" id="checkEx4Btn" onclick="checkEx4()">Check Exercise 4</button>
+      <span id="ex4Summary" class="feedback" style="display:inline-block;margin-left:10px;"></span>
+    </div>
+  </section>
+
+  <!-- EX 5: SENTENCE BUILDER -->
+  <section class="card">
+    <div class="ex-label">Exercise 5 · Sentence Builder (3 points)</div>
+    <h2>Put the Words in Order</h2>
+    <p class="lead">Tap the words to build each sentence. Tap a word in the box to remove it.</p>
+    <div id="ex5Container"></div>
+  </section>
+
+  <!-- EX 6: WRITING & MOOD -->
+  <section class="card">
+    <div class="ex-label">Exercise 6 · Writing About Your Weekend</div>
+    <h2>Your Weekend &amp; Question</h2>
+    <p class="lead">Write 4 short sentences in simple English.</p>
+
+    <div class="field">
+      <label for="w1">1. One thing you DON'T do on the weekend (Start with: On the weekend, I don't ...)</label>
+      <input id="w1" type="text" placeholder="On the weekend, I don't ..." />
+    </div>
+    <div class="field">
+      <label for="w2">2. What do you do on Saturday? (Start with: On Saturday, I ...)</label>
+      <input id="w2" type="text" placeholder="On Saturday, I ..." />
+    </div>
+    <div class="field">
+      <label for="w3">3. What do you watch or play in the evening? (Start with: In the evening, I ...)</label>
+      <input id="w3" type="text" placeholder="In the evening, I watch / play ..." />
+    </div>
+    <div class="field">
+      <label for="w4">4. Ask your teacher one question using <em>Do you...?</em></label>
+      <input id="w4" type="text" placeholder="Do you ...?" />
+    </div>
+
+    <div class="q-block" style="margin-top:16px;">
+      <div class="q-title">How was this homework?</div>
+      <div class="opt-row" id="moodRow">
+        <button class="opt-btn" onclick="selectMood(this, 'Easy and fun')">😊 Easy and fun</button>
+        <button class="opt-btn" onclick="selectMood(this, 'Good, just right')">🙂 Good, just right</button>
+        <button class="opt-btn" onclick="selectMood(this, 'A bit difficult')">🤔 A bit difficult</button>
+      </div>
+    </div>
+
+    <div class="submit-box">
+      <button class="btn btn-gold" id="submitBtn" style="font-size:16px;padding:13px 28px;" onclick="submitHomework()">📤 Submit Homework</button>
+      <div id="statusBox" class="status-box"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const FORMSPREE_URL = "https://formspree.io/f/xqpqnvkk";
+let submitted = false;
+let selectedMood = "Not selected";
+
+function speak(text) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  u.rate = 0.9;
+  window.speechSynthesis.speak(u);
+}
+
+const ex1Items = [
+  { q: '📺 to look at a movie or show', opts: ['watch', 'walk', 'eat'], ans: 0 },
+  { q: '🎧 to hear music or sounds carefully', opts: ['play', 'listen', 'go'], ans: 1 },
+  { q: '🍳 to make hot food in the kitchen', opts: ['music', 'cook', 'movie'], ans: 1 },
+  { q: '🌳 to move on foot slowly in the park', opts: ['watch', 'eat', 'walk'], ans: 2 },
+  { q: '🛋️ Saturday and Sunday', opts: ['weekend', 'office', 'breakfast'], ans: 0 }
+];
+
+const ex2Items = [
+  { q: 'eat /iːt/', audio: 'eat', opts: ['Long /iː/ (ea / ee)', 'Short /ʊ/ (oo)'], ans: 0 },
+  { q: 'cook /kʊk/', audio: 'cook', opts: ['Long /iː/ (ea / ee)', 'Short /ʊ/ (oo)'], ans: 1 },
+  { q: 'weekend /ˈwiːkend/', audio: 'weekend', opts: ['Long /iː/ (ea / ee)', 'Short /ʊ/ (oo)'], ans: 0 },
+  { q: 'good /ɡʊd/', audio: 'good', opts: ['Long /iː/ (ea / ee)', 'Short /ʊ/ (oo)'], ans: 1 }
+];
+
+const ex3Items = [
+  { q: 'I ___ work on Saturday.', opts: ['am not', 'don\'t', 'not'], ans: 1 },
+  { q: '___ you listen to music every day?', opts: ['Are', 'Is', 'Do'], ans: 2 },
+  { q: 'Do you watch movies? — Yes, I ___.', opts: ['am', 'do', 'watch'], ans: 1 },
+  { q: 'We ___ go to the office on Sunday.', opts: ['don\'t', 'aren\'t', 'not'], ans: 0 },
+  { q: 'Do your friends play board games? — No, they ___.', opts: ['aren\'t', 'don\'t', 'not do'], ans: 1 },
+  { q: '___ we cook dinner at home tonight?', opts: ['Are', 'Do', 'Am'], ans: 1 }
+];
+
+const ex4Items = [
+  { before: '1. On Saturday, Alex and I', after: 'work.', ans: "don't" },
+  { before: '2. In the afternoon, we', after: 'in the park near the lake.', ans: 'walk' },
+  { before: '3. In the evening, we', after: 'dinner together at home.', ans: 'cook' },
+  { before: '4. Sometimes we', after: 'a funny movie after dinner.', ans: 'watch' },
+  { before: '5. Do you like weekends? — Yes, I', after: '!', ans: 'do' }
+];
+
+const ex5Items = [
+  { words: ['I', "don't", 'study', 'on', 'Saturday.'], target: "I don't study on Saturday." },
+  { words: ['Do', 'you', 'listen', 'to', 'music?'], target: 'Do you listen to music?' },
+  { words: ['We', "don't", 'go', 'to', 'the', 'office.'], target: "We don't go to the office." }
+];
+
+const answersState = {
+  ex1: Array(ex1Items.length).fill(null),
+  ex2: Array(ex2Items.length).fill(null),
+  ex3: Array(ex3Items.length).fill(null),
+  ex4: Array(ex4Items.length).fill(null),
+  ex5: Array(ex5Items.length).fill(null)
+};
+
+function updateTotalScore() {
+  let total = 0;
+  ['ex1', 'ex2', 'ex3', 'ex4', 'ex5'].forEach(k => {
+    answersState[k].forEach(a => { if (a && a.correct) total++; });
+  });
+  document.getElementById('scoreVal').textContent = total;
+  return total;
+}
+
+function renderMC(containerId, items, stateKey) {
+  const c = document.getElementById(containerId);
+  items.forEach((item, idx) => {
+    const div = document.createElement('div');
+    div.className = 'q-block';
+    div.innerHTML = `<div class="q-title"><span>${idx + 1}. ${item.q}</span>${item.audio ? `<button class="btn btn-sm btn-gold" onclick="speak('${item.audio}')">🔊 Listen</button>` : ''}</div>`;
+    const row = document.createElement('div');
+    row.className = 'opt-row';
+    const fb = document.createElement('div');
+    fb.className = 'feedback';
+
+    item.opts.forEach((opt, oi) => {
+      const b = document.createElement('button');
+      b.className = 'opt-btn';
+      b.textContent = opt;
+      b.onclick = () => {
+        if (submitted) return;
+        row.querySelectorAll('.opt-btn').forEach(x => x.classList.remove('selected', 'correct', 'wrong'));
+        const isCorrect = (oi === item.ans);
+        b.classList.add(isCorrect ? 'correct' : 'wrong');
+        fb.textContent = isCorrect ? '✓ Correct!' : '✗ Not quite — try again or check the rule!';
+        fb.className = 'feedback ' + (isCorrect ? 'ok' : 'err');
+
+        const prev = answersState[stateKey][idx];
+        const hadMistake = prev ? (prev.hadMistake || !isCorrect) : !isCorrect;
+        const firstWrong = prev && prev.firstWrong ? prev.firstWrong : (!isCorrect ? opt : null);
+        answersState[stateKey][idx] = {
+          chosen: opt,
+          expected: item.opts[item.ans],
+          correct: isCorrect,
+          hadMistake: hadMistake,
+          firstWrong: firstWrong
+        };
+        updateTotalScore();
+      };
+      row.appendChild(b);
+    });
+
+    div.appendChild(row);
+    div.appendChild(fb);
+    c.appendChild(div);
+  });
+}
+
+renderMC('ex1Container', ex1Items, 'ex1');
+renderMC('ex2Container', ex2Items, 'ex2');
+renderMC('ex3Container', ex3Items, 'ex3');
+
+// Render Ex 4
+const ex4C = document.getElementById('ex4Container');
+ex4Items.forEach((item, idx) => {
+  const div = document.createElement('div');
+  div.className = 'blank-line';
+  div.innerHTML = `${item.before} <input type="text" class="blank-input" id="ex4_in_${idx}" autocomplete="off" placeholder="..." /> ${item.after}`;
+  ex4C.appendChild(div);
+});
+
+function normalizeApostrophe(str) {
+  return str.replace(/[’‘`]/g, "'").trim().toLowerCase();
+}
+
+function checkEx4() {
+  let right = 0;
+  ex4Items.forEach((item, idx) => {
+    const inp = document.getElementById('ex4_in_' + idx);
+    const val = inp.value.trim();
+    const normVal = normalizeApostrophe(val);
+    const normAns = normalizeApostrophe(item.ans);
+    const ok = normVal === normAns || (normAns === "don't" && normVal === "do not");
+    inp.classList.remove('ok', 'err');
+    inp.classList.add(ok ? 'ok' : 'err');
+    if (ok) right++;
+    answersState.ex4[idx] = {
+      chosen: val || '(empty)',
+      expected: item.ans,
+      correct: ok
+    };
+  });
+  const sum = document.getElementById('ex4Summary');
+  sum.textContent = `Score: ${right} / ${ex4Items.length}`;
+  sum.className = 'feedback ' + (right === ex4Items.length ? 'ok' : 'err');
+  updateTotalScore();
+}
+
+// Render Ex 5 (Sentence Builder)
+const ex5C = document.getElementById('ex5Container');
+const ex5ChosenArrays = ex5Items.map(() => []);
+
+ex5Items.forEach((task, idx) => {
+  const shuffled = [...task.words].sort(() => Math.random() - 0.5);
+  const block = document.createElement('div');
+  block.className = 'q-block';
+  const zone = document.createElement('div');
+  zone.className = 'builder-zone';
+  const bank = document.createElement('div');
+  bank.className = 'opt-row';
+  const fb = document.createElement('div');
+  fb.className = 'feedback';
+
+  function renderBank() {
+    bank.innerHTML = '';
+    shuffled.forEach((w, wi) => {
+      const btn = document.createElement('button');
+      btn.className = 'word-chip' + (ex5ChosenArrays[idx].some(c => c.wi === wi) ? ' used' : '');
+      btn.textContent = w;
+      btn.onclick = () => {
+        if (submitted) return;
+        ex5ChosenArrays[idx].push({ wi, w });
+        renderZone();
+        renderBank();
+      };
+      bank.appendChild(btn);
+    });
+  }
+
+  function renderZone() {
+    zone.innerHTML = '';
+    ex5ChosenArrays[idx].forEach((c, ci) => {
+      const btn = document.createElement('button');
+      btn.className = 'word-chip';
+      btn.textContent = c.w;
+      btn.onclick = () => {
+        if (submitted) return;
+        ex5ChosenArrays[idx].splice(ci, 1);
+        renderZone();
+        renderBank();
+      };
+      zone.appendChild(btn);
+    });
+  }
+
+  const actions = document.createElement('div');
+  actions.style.marginTop = '10px';
+  actions.style.display = 'flex';
+  actions.style.gap = '8px';
+
+  const checkBtn = document.createElement('button');
+  checkBtn.className = 'btn btn-sm';
+  checkBtn.textContent = 'Check';
+  checkBtn.onclick = () => {
+    const built = ex5ChosenArrays[idx].map(c => c.w).join(' ');
+    const ok = built === task.target;
+    fb.textContent = ok ? '✓ Great sentence!' : '✗ Check the word order and try again.';
+    fb.className = 'feedback ' + (ok ? 'ok' : 'err');
+    answersState.ex5[idx] = {
+      chosen: built || '(empty)',
+      expected: task.target,
+      correct: ok
+    };
+    if (ok) speak(task.target);
+    updateTotalScore();
+  };
+
+  const resetBtn = document.createElement('button');
+  resetBtn.className = 'btn btn-sm btn-outline';
+  resetBtn.textContent = 'Reset';
+  resetBtn.onclick = () => {
+    if (submitted) return;
+    ex5ChosenArrays[idx] = [];
+    fb.textContent = '';
+    renderZone();
+    renderBank();
+  };
+
+  actions.appendChild(checkBtn);
+  actions.appendChild(resetBtn);
+
+  block.innerHTML = `<div class="q-title">Sentence ${idx + 1}</div>`;
+  block.appendChild(zone);
+  block.appendChild(bank);
+  block.appendChild(actions);
+  block.appendChild(fb);
+  ex5C.appendChild(block);
+  renderBank();
+});
+
+function selectMood(btn, mood) {
+  if (submitted) return;
+  document.querySelectorAll('#moodRow .opt-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  selectedMood = mood;
+}
+
+function summarizeExercise(title, items, stateArr) {
+  let score = 0;
+  const details = [];
+  items.forEach((it, i) => {
+    const st = stateArr[i];
+    if (!st) {
+      details.push(`Q${i+1}: unanswered (correct: "${it.opts ? it.opts[it.ans] : (it.ans || it.target)}")`);
+    } else if (st.correct) {
+      score++;
+      if (st.hadMistake && st.firstWrong) {
+        details.push(`Q${i+1}: corrected to "${st.chosen}" (first tried "${st.firstWrong}")`);
+      }
+    } else {
+      details.push(`Q${i+1}: chose "${st.chosen}", correct "${st.expected}"`);
+    }
+  });
+  return `${title}: ${score}/${items.length}` + (details.length ? ` (${details.join('; ')})` : ' (All correct on first try!)');
+}
+
+async function submitHomework() {
+  if (submitted) return;
+
+  checkEx4();
+  ex5Items.forEach((task, idx) => {
+    const built = ex5ChosenArrays[idx].map(c => c.w).join(' ');
+    answersState.ex5[idx] = {
+      chosen: built || '(empty)',
+      expected: task.target,
+      correct: built === task.target
+    };
+  });
+
+  const totalScore = updateTotalScore();
+  const maxScore = 23;
+
+  const ex1Summary = summarizeExercise('Ex 1 (Vocabulary)', ex1Items, answersState.ex1);
+  const ex2Summary = summarizeExercise('Ex 2 (Pronunciation)', ex2Items, answersState.ex2);
+  const ex3Summary = summarizeExercise("Ex 3 (don't & Do...?)", ex3Items, answersState.ex3);
+  const ex4Summary = summarizeExercise('Ex 4 (Fill in the Blanks)', ex4Items, answersState.ex4);
+  const ex5Summary = summarizeExercise('Ex 5 (Sentence Builder)', ex5Items, answersState.ex5);
+
+  const w1 = document.getElementById('w1').value.trim() || '(empty)';
+  const w2 = document.getElementById('w2').value.trim() || '(empty)';
+  const w3 = document.getElementById('w3').value.trim() || '(empty)';
+  const w4 = document.getElementById('w4').value.trim() || '(empty)';
+  const writingText = `1) ${w1}\n2) ${w2}\n3) ${w3}\n4) ${w4}`;
+
+  const payload = {
+    student: "Polina",
+    homework: "Present Simple: Negatives (don't) & Questions (Do...?) — Weekend",
+    score: `${totalScore} / ${maxScore}`,
+    mood: selectedMood,
+    ex1_vocabulary: ex1Summary,
+    ex2_pronunciation: ex2Summary,
+    ex3_grammar: ex3Summary,
+    ex4_fill_blanks: ex4Summary,
+    ex5_sentence_builder: ex5Summary,
+    ex6_writing_1_dont: w1,
+    ex6_writing_2_saturday: w2,
+    ex6_writing_3_evening: w3,
+    ex6_writing_4_question: w4,
+    full_report: [
+      `Student: Polina`,
+      `Homework: Present Simple: Negatives (don't) & Questions (Do...?) — Weekend`,
+      `Total Score: ${totalScore} / ${maxScore}`,
+      `Mood: ${selectedMood}`,
+      `---`,
+      ex1Summary,
+      ex2Summary,
+      ex3Summary,
+      ex4Summary,
+      ex5Summary,
+      `---`,
+      `Ex 6 (Writing):`,
+      writingText
+    ].join('\n')
+  };
+
+  submitted = true;
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
+
+  const statusBox = document.getElementById('statusBox');
+
+  try {
+    const res = await fetch(FORMSPREE_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify(payload)
+    });
+
+    if (res.ok) {
+      btn.textContent = '✓ Homework Sent!';
+      statusBox.className = 'status-box ok';
+      statusBox.innerHTML = `<strong>Great job, Polina! 🎉</strong><br/>Your homework (Score: <strong>${totalScore} / ${maxScore}</strong>) has been sent to your teacher.`;
+      celebrate();
+    } else {
+      throw new Error('Server response ' + res.status);
+    }
+  } catch (err) {
+    btn.textContent = 'Saved Locally (Offline)';
+    statusBox.className = 'status-box fallback';
+    statusBox.innerHTML = `<strong>Could not send automatically (no internet connection).</strong><br/>Please copy the report below and send it to your teacher:<pre class="fallback-pre">${payload.full_report.replace(/</g, '&lt;')}</pre>`;
+  }
+}
+
+function celebrate() {
+  const canvas = document.getElementById('confettiCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const colors = ['#5C1E2E', '#B8873A', '#3D6B52', '#E8B86D', '#D98A9C'];
+  const pieces = Array.from({ length: 100 }, () => ({
+    x: Math.random() * canvas.width,
+    y: -20 - Math.random() * 100,
+    r: 4 + Math.random() * 5,
+    c: colors[Math.floor(Math.random() * colors.length)],
+    vx: -2 + Math.random() * 4,
+    vy: 2.5 + Math.random() * 4.5,
+    a: Math.random() * 360
+  }));
+  let frames = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.a += 4;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.a * Math.PI / 180);
+      ctx.fillStyle = p.c;
+      ctx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r);
+      ctx.restore();
+    });
+    frames++;
+    if (frames < 130) requestAnimationFrame(draw);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  draw();
+}
+</script>
+</body>
+</html>
